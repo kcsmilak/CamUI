@@ -1,0 +1,6 @@
+# Captured gallery images (runtime output)
+static/gallery/*.jpg
+
+# Python
+__pycache__/
+*.py[cod]

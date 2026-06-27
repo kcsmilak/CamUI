@@ -11,6 +11,7 @@ from PIL import Image
 from picamera2 import Picamera2
 from picamera2.encoders import JpegEncoder
 from picamera2.encoders import MJPEGEncoder
+from picamera2.outputs import FfmpegOutput
 from picamera2.outputs import FileOutput
 from libcamera import Transform, controls
 
@@ -302,8 +303,12 @@ def save_sensor_mode(sensor_mode):
 def start_camera_stream():
     global picam2, output, video_config
     picam2.configure(video_config)
-    output = StreamingOutput()
-    picam2.start_recording(JpegEncoder(), FileOutput(output))
+    outputStream = StreamingOutput()
+    #outputFile = FfmpegOutput('test.mp4')
+    picam2.start_recording(JpegEncoder(), FileOutput(outputStream))
+    #picam2.encoder.outpus = [outputStream, outputFile]
+    #picam2.start_encoder()
+    #picam2.start()
     metadata = picam2.capture_metadata()
     time.sleep(1)
 
